@@ -15,17 +15,36 @@ public class ZoneSpawnChk : MonoBehaviour
         {
             int randomSeed = UnityEngine.Random.Range(1, 4); // Returns 1, 2, or 3
             GameObject imageCopy = null;
+            
+            MailContentInp mainContentInp;
+            GameObject contentObject;
 
             switch (randomSeed)
             {
                 case 1:
                     imageCopy = Instantiate(mail_cellsContainer_maybe.gameObject, mail_cellsContainer_maybe.transform.parent, false);
+                    contentObject = imageCopy.transform.GetChild(1).gameObject;                    
+                    mainContentInp = contentObject.gameObject.GetComponentInChildren<MailContentInp>(true);
+                    mainContentInp.setContext("questa mail non ha ricevuto alcuna risposta");
                     break;
+                
+                
                 case 2:
                     imageCopy = Instantiate(mail_cellsContainer_yes.gameObject, mail_cellsContainer_yes.transform.parent, false);
+                    contentObject = imageCopy.transform.GetChild(1).gameObject;                    
+                    mainContentInp = contentObject.gameObject.GetComponentInChildren<MailContentInp>(true);
+                    mainContentInp.setContext("Positivo");
                     break;
+                
                 case 3:
+                    
+                    int randomSeedCase3 = UnityEngine.Random.Range(232, 720);
+                    string randString = randomSeedCase3.ToString("D4");                    
+                    
                     imageCopy = Instantiate(mail_cellsContainer_no.gameObject, mail_cellsContainer_no.transform.parent, false);
+                    contentObject = imageCopy.transform.GetChild(1).gameObject;                    
+                    mainContentInp = contentObject.gameObject.GetComponentInChildren<MailContentInp>(true);
+                    mainContentInp.setContext(randString);
                     break;
             }
 
@@ -35,11 +54,12 @@ public class ZoneSpawnChk : MonoBehaviour
             foreach (Transform zone in spawnZones)
             {
                     if (zone == null) continue;
-
+                    /*
                     for (int i = zone.childCount - 1; i >= 0; i--)
                     {
                         Destroy(zone.GetChild(i).gameObject);
                     }
+                    */
                 }
             }
         }
