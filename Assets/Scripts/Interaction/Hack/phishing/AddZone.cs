@@ -45,11 +45,27 @@ public class AddZone : MonoBehaviour
                 imageCopy[i].GetComponent<Image>().color = Color.white;
 
                 // remove every script DraggableZoneItemCpy into the ClonedObject
+                /*
                 foreach (var script in imageCopy[i].GetComponentsInChildren<DraggableZoneItemCpy>(true))
                 {
                     Destroy(script);
                 }
+                */
+                
+                foreach (MonoBehaviour script in imageCopy[i].GetComponentsInChildren<MonoBehaviour>(true))
+                {
+                    if (script == null || script is Image)
+                        continue;
 
+                    Destroy(script);
+                }
+                
+                // remove every Button component from the cloned object and its children
+                foreach (Button btn in imageCopy[i].GetComponentsInChildren<Button>(true))
+                {
+                    Destroy(btn);
+                }
+                
                 // remove the uploaded source image uploaded into the component Image
                 Image img = imageCopy[i].GetComponent<Image>();
                 if (img != null)

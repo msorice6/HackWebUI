@@ -21,5 +21,15 @@ public class makeAndRemove : MonoBehaviour
             window_1.transform.localPosition = new Vector3(0, 0, 0);
 
     }
+    
+    public void setWindow_1(GameObject newWindow)
+    {
+        window_1 = newWindow;
+    }
+    
+    public void setOld_Window_1(GameObject newWindow)
+    {
+        old_window_1 = newWindow;
+    }
 
 }

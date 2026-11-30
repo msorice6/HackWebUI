@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.UI;
+
 using UnityEngine.EventSystems;
 
 public class DraggableZoneItemCpy : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
@@ -58,6 +60,12 @@ public class DraggableZoneItemCpy : MonoBehaviour, IBeginDragHandler, IDragHandl
             foreach (var script in windowCopy.GetComponentsInChildren<DraggableZoneItemCpy>(true))
             {
                 Destroy(script);
+            }
+            
+            // just removes the Button component from the cloned object
+            foreach (Button btn in windowCopy.GetComponentsInChildren<Button>(true))
+            {
+                Destroy(btn);
             }
 
         }
