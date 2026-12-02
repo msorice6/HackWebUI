@@ -21,13 +21,13 @@ public class ZoneSpawnChk : MonoBehaviour
 
             switch (randomSeed)
             {
+                
                 case 1:
                     imageCopy = Instantiate(mail_cellsContainer_maybe.gameObject, mail_cellsContainer_maybe.transform.parent, false);
                     contentObject = imageCopy.transform.GetChild(1).gameObject;                    
                     mainContentInp = contentObject.gameObject.GetComponentInChildren<MailContentInp>(true);
                     mainContentInp.setContext("questa mail non ha ricevuto alcuna risposta");
                     break;
-                
                 
                 case 2:
                     imageCopy = Instantiate(mail_cellsContainer_yes.gameObject, mail_cellsContainer_yes.transform.parent, false);
@@ -37,7 +37,6 @@ public class ZoneSpawnChk : MonoBehaviour
                     break;
                 
                 case 3:
-                    
                     int randomSeedCase3 = UnityEngine.Random.Range(232, 720);
                     string randString = randomSeedCase3.ToString("D4");                    
                     
@@ -50,7 +49,7 @@ public class ZoneSpawnChk : MonoBehaviour
 
             imageCopy.SetActive(true);
             if (spawnZones != null) {
-                Debug.Log("destroy!");
+                //Debug.Log("destroy!");
             foreach (Transform zone in spawnZones)
             {
                     if (zone == null) continue;
@@ -69,7 +68,7 @@ public class ZoneSpawnChk : MonoBehaviour
     {
         if (spawnZones == null || spawnZones.Length == 0)
         {
-            Debug.Log("spawnZones is null or empty");
+//            Debug.Log("spawnZones is null or empty");
         }
         else
         {
@@ -79,7 +78,7 @@ public class ZoneSpawnChk : MonoBehaviour
                 Transform z = spawnZones[i];
                 allZones += z != null ? $"[{i}] {z.name} (children: {z.childCount}), " : $"[{i}] null, ";
             }
-            Debug.Log(allZones);
+//            Debug.Log(allZones);
         }
     }
 

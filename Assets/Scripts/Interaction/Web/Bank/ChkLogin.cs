@@ -10,13 +10,14 @@ public class ChkLogin : MonoBehaviour
 //    [SerializeField] private GameObject old_window_1;
     public void OnLoginButtonPress()
     {
+        
 //        Debug.Log("email: " + inputBoxEmail.text);
-        Debug.Log("password: " + inputBoxPassword.text);
+//        Debug.Log("password: " + inputBoxPassword.text);
         if(inputBoxPassword.text == "Positivo")
         {
             mar.onClickBrowse();
         }
         
-        
     }
+    
 }

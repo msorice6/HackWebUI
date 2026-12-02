@@ -1,10 +1,12 @@
 using UnityEngine;
+using TMPro;
 
 public class makeAndRemove : MonoBehaviour
 {
 
     [SerializeField] private GameObject window_1;
     [SerializeField] private GameObject old_window_1;
+    [SerializeField] private TMP_InputField inputBoxSearch;
 
 //    [SerializeField] private Transform desiredFather;
     public void onClickBrowse()
@@ -19,6 +21,9 @@ public class makeAndRemove : MonoBehaviour
         
         if (old_window_1 != null)
             window_1.transform.localPosition = new Vector3(0, 0, 0);
+        
+        if(inputBoxSearch!=null)
+            inputBoxSearch.text =inputBoxSearch.text+ "\\" + window_1.name;
 
     }
     
@@ -32,4 +37,9 @@ public class makeAndRemove : MonoBehaviour
         old_window_1 = newWindow;
     }
 
+    public GameObject getOld_window_1()
+    {
+        return old_window_1;
+    }
+    
 }
