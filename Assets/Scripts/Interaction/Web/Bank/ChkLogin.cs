@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 
@@ -6,18 +7,40 @@ public class ChkLogin : MonoBehaviour
     [SerializeField] private TMP_InputField inputBoxEmail;
     [SerializeField] private TMP_InputField inputBoxPassword;
     [SerializeField] private makeAndRemove mar;
-//    [SerializeField] private GameObject window_1;
-//    [SerializeField] private GameObject old_window_1;
+    
+    [SerializeField] private Transform mail_cellsContainer_maybe; // hack achievement
+    private bool[] b = new bool[1];
+    void Awake()
+    {
+        b[0] = false;
+    }
+
     public void OnLoginButtonPress()
     {
-        
-//        Debug.Log("email: " + inputBoxEmail.text);
-//        Debug.Log("password: " + inputBoxPassword.text);
+        GameObject imageCopy = null; 
+        MailContentInp mainContentInp;
+        GameObject contentObject;
+
         if(inputBoxPassword.text == "Positivo")
         {
             mar.onClickBrowse();
+            
+            if (b[0] == false)
+            {
+                
+                imageCopy = Instantiate(mail_cellsContainer_maybe.gameObject,
+                mail_cellsContainer_maybe.transform.parent, false);
+                contentObject = imageCopy.transform.GetChild(1).gameObject;
+                mainContentInp = contentObject.gameObject.GetComponentInChildren<MailContentInp>(true);
+                mainContentInp.setContext("stolen Positivo data");
+                b[0] = true;
+                
+            }
+
         }
         
     }
+    
+    
     
 }
