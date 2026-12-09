@@ -7,9 +7,6 @@ public class MailContentInp : MonoBehaviour
     void awake()
     {
         
-        
-        
-        
     }
 
     public void setContext(string context)

@@ -8,8 +8,11 @@ public class ChkLogin : MonoBehaviour
     [SerializeField] private TMP_InputField inputBoxPassword;
     [SerializeField] private makeAndRemove mar;
     
+    [SerializeField] private MainAccount mainAccount;
+    
     [SerializeField] private Transform mail_cellsContainer_maybe; // hack achievement
     private bool[] b = new bool[1];
+    
     void Awake()
     {
         b[0] = false;
@@ -36,11 +39,16 @@ public class ChkLogin : MonoBehaviour
                 b[0] = true;
                 
             }
-
         }
         
+        for(int i = 0; i < mainAccount.accounts.GetLength(); i++)
+        {
+            if(mainAccount.getBankAccount(i).getPassword() == inputBoxPassword.text)
+            {
+                Debug.Log("Login successful index: " + i);
+                mar.onClickBrowse();
+                return;
+            }
+        }
     }
-    
-    
-    
 }
