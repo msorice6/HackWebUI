@@ -220,7 +220,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 10809395}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 104d2e96d9eba85438f239bffbbd5b00, type: 3}
+  m_Script: {fileID: 11500000, guid: 87d0ed1e8f61bd243b5a41329b0bd281, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChkSearch
   inputBoxSearch: {fileID: 1336673887}
@@ -1600,7 +1600,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 284360778}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 104d2e96d9eba85438f239bffbbd5b00, type: 3}
+  m_Script: {fileID: 11500000, guid: 87d0ed1e8f61bd243b5a41329b0bd281, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChkSearch
   inputBoxSearch: {fileID: 1336673887}
@@ -2781,7 +2781,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 511354040}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 104d2e96d9eba85438f239bffbbd5b00, type: 3}
+  m_Script: {fileID: 11500000, guid: 87d0ed1e8f61bd243b5a41329b0bd281, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChkSearch
   inputBoxSearch: {fileID: 1336673887}
@@ -9401,7 +9401,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1282153883}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 104d2e96d9eba85438f239bffbbd5b00, type: 3}
+  m_Script: {fileID: 11500000, guid: 87d0ed1e8f61bd243b5a41329b0bd281, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChkSearch
   inputBoxSearch: {fileID: 1336673887}
@@ -14904,7 +14904,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2039885482}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 104d2e96d9eba85438f239bffbbd5b00, type: 3}
+  m_Script: {fileID: 11500000, guid: 87d0ed1e8f61bd243b5a41329b0bd281, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChkSearch
   inputBoxSearch: {fileID: 1336673887}
@@ -15104,14 +15104,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 2067237380}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6483b256ba0428b4dbeebbce1d7879d2, type: 3}
+  m_Script: {fileID: 11500000, guid: 90bc98906107f7397b264c51e00b9106, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewWindows
   new_windows:
   - {fileID: 1557409775}
   - {fileID: 474842467}
   - {fileID: 955750823}
-  - {fileID: 633155574}
   - {fileID: 1481086619}
 --- !u!1 &2068493411
 GameObject:
