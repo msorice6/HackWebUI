@@ -25,16 +25,16 @@ public class MailTimer : MonoBehaviour
 
     void TriggerEvent()
     {
-        if (this.transform.parent != null)
-        {
-            parentImage = this.transform.parent.GetComponent<Image>();
-        }
-        
-        Debug.Log("Random timer finished!");
-        if (parentImage != null)
-        {
-            parentImage.color = Color.green;
-        }
+//        if (this.transform.parent != null)
+//        {
+//            parentImage = this.transform.parent.GetComponent<Image>();
+//        }
+//        
+//        Debug.Log("Random timer finished!");
+//        if (parentImage != null)
+//        {
+//            parentImage.color = Color.green;
+//        }
     }
 
 }
