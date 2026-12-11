@@ -22,22 +22,33 @@ public class ZoneSpawnChk : MonoBehaviour
             switch (randomSeed)
             {
                 case 1:
+                    // copia mail_maybe
+                    imageCopy = Instantiate(mail_cellsContainer_maybe.gameObject, mail_cellsContainer_maybe.transform.parent, false);
+                    contentObject = imageCopy.transform.GetChild(1).gameObject;                    
+                    mainContentInp = contentObject.gameObject.GetComponentInChildren<MailContentInp>(true);
+                    mainContentInp.setContext("questa mail non ha ricevuto alcuna risposta");
+                    
+                    break;
+                
+                
+                case 2:
+                    /* copia mail_yes
+                    imageCopy = Instantiate(mail_cellsContainer_yes.gameObject, mail_cellsContainer_yes.transform.parent, false);
+                    contentObject = imageCopy.transform.GetChild(1).gameObject;                    
+                    mainContentInp = contentObject.gameObject.GetComponentInChildren<MailContentInp>(true);
+                    mainContentInp.setContext("Positivo");
+                    break;
+                    */
+                    
+                    // copia mail_maybe
                     imageCopy = Instantiate(mail_cellsContainer_maybe.gameObject, mail_cellsContainer_maybe.transform.parent, false);
                     contentObject = imageCopy.transform.GetChild(1).gameObject;                    
                     mainContentInp = contentObject.gameObject.GetComponentInChildren<MailContentInp>(true);
                     mainContentInp.setContext("questa mail non ha ricevuto alcuna risposta");
                     break;
                 
-                
-                case 2:
-                    imageCopy = Instantiate(mail_cellsContainer_yes.gameObject, mail_cellsContainer_yes.transform.parent, false);
-                    contentObject = imageCopy.transform.GetChild(1).gameObject;                    
-                    mainContentInp = contentObject.gameObject.GetComponentInChildren<MailContentInp>(true);
-                    mainContentInp.setContext("Positivo");
-                    break;
-                
                 case 3:
-                    
+                    /* copia mail_no
                     int randomSeedCase3 = UnityEngine.Random.Range(232, 720);
                     string randString = randomSeedCase3.ToString("D4");                    
                     
@@ -45,6 +56,15 @@ public class ZoneSpawnChk : MonoBehaviour
                     contentObject = imageCopy.transform.GetChild(1).gameObject;                    
                     mainContentInp = contentObject.gameObject.GetComponentInChildren<MailContentInp>(true);
                     mainContentInp.setContext(randString);
+                    
+                    break;
+                    */
+                    
+                    // copia mail_maybe
+                    imageCopy = Instantiate(mail_cellsContainer_maybe.gameObject, mail_cellsContainer_maybe.transform.parent, false);
+                    contentObject = imageCopy.transform.GetChild(1).gameObject;                    
+                    mainContentInp = contentObject.gameObject.GetComponentInChildren<MailContentInp>(true);
+                    mainContentInp.setContext("questa mail non ha ricevuto alcuna risposta");
                     break;
             }
 
