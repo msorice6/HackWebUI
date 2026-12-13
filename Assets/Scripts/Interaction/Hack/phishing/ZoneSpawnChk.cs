@@ -4,71 +4,88 @@ public class ZoneSpawnChk : MonoBehaviour
 {
 
     public Transform[] spawnZones;
-    [SerializeField] private Transform mail_cellsContainer_no;
-    [SerializeField] private Transform mail_cellsContainer_yes;
-    [SerializeField] private Transform mail_cellsContainer_maybe;
+    [SerializeField] private Transform mail_cellsContainer_no_receive;
+    [SerializeField] private Transform mail_cellsContainer_yes_receive;
+    [SerializeField] private Transform mail_cellsContainer_maybe_receive;
+    
+    
+    [SerializeField] private Transform mail_cellsContainer_maybe_sent;
     public void onButtonPress()
     {
 
-        printSpawnZones();
+//        printSpawnZones();
         if (AllZonesHaveChild() == true)
         {
+            Debug.Log( "All zones have children" );
             int randomSeed = UnityEngine.Random.Range(1, 4); // Returns 1, 2, or 3
             GameObject imageCopy = null;
-            
+
             MailContentInp mainContentInp;
             GameObject contentObject;
 
-            switch (randomSeed)
+            for (int i = 0; i < 10; i++)
             {
-                
-                case 1:
-                    imageCopy = Instantiate(mail_cellsContainer_maybe.gameObject, mail_cellsContainer_maybe.transform.parent, false);
-                    contentObject = imageCopy.transform.GetChild(1).gameObject;                    
-                    mainContentInp = contentObject.gameObject.GetComponentInChildren<MailContentInp>(true);
-                    mainContentInp.setContext("questa mail non ha ricevuto alcuna risposta");
-                    break;
-                
-                case 2:
-                    imageCopy = Instantiate(mail_cellsContainer_yes.gameObject, mail_cellsContainer_yes.transform.parent, false);
-                    contentObject = imageCopy.transform.GetChild(1).gameObject;                    
-                    mainContentInp = contentObject.gameObject.GetComponentInChildren<MailContentInp>(true);
-                    mainContentInp.setContext("Positivo");
-                    break;
-                
-                case 3:
-                    int randomSeedCase3 = UnityEngine.Random.Range(232, 720);
-                    string randString = randomSeedCase3.ToString("D4");                    
-                    
-                    imageCopy = Instantiate(mail_cellsContainer_no.gameObject, mail_cellsContainer_no.transform.parent, false);
-                    contentObject = imageCopy.transform.GetChild(1).gameObject;                    
-                    mainContentInp = contentObject.gameObject.GetComponentInChildren<MailContentInp>(true);
-                    mainContentInp.setContext(randString);
-                    break;
+                imageCopy = Instantiate(mail_cellsContainer_maybe_sent.gameObject,
+                    mail_cellsContainer_maybe_sent.transform.parent, false);
+                contentObject = imageCopy.transform.GetChild(1).gameObject;
+                mainContentInp = contentObject.gameObject.GetComponentInChildren<MailContentInp>(true);
+                mainContentInp.setContext("try this new bank website, its super cool!\n www.bank.com");
             }
 
+//            switch (randomSeed)
+//            {
+//
+//                case 1:
+//                    imageCopy = Instantiate(mail_cellsContainer_maybe_receive.gameObject,
+//                        mail_cellsContainer_maybe_receive.transform.parent, false);
+//                    contentObject = imageCopy.transform.GetChild(1).gameObject;
+//                    mainContentInp = contentObject.gameObject.GetComponentInChildren<MailContentInp>(true);
+//                    mainContentInp.setContext("questa mail non ha ricevuto alcuna risposta");
+//                    break;
+//
+//                case 2:
+//                    imageCopy = Instantiate(mail_cellsContainer_yes_receive.gameObject,
+//                        mail_cellsContainer_yes_receive.transform.parent, false);
+//                    contentObject = imageCopy.transform.GetChild(1).gameObject;
+//                    mainContentInp = contentObject.gameObject.GetComponentInChildren<MailContentInp>(true);
+//                    mainContentInp.setContext("Positivo");
+//                    break;
+//
+//                case 3:
+//                    int randomSeedCase3 = UnityEngine.Random.Range(232, 720);
+//                    string randString = randomSeedCase3.ToString("D4");
+//
+//                    imageCopy = Instantiate(mail_cellsContainer_no_receive.gameObject,
+//                        mail_cellsContainer_no_receive.transform.parent, false);
+//                    contentObject = imageCopy.transform.GetChild(1).gameObject;
+//                    mainContentInp = contentObject.gameObject.GetComponentInChildren<MailContentInp>(true);
+//                    mainContentInp.setContext(randString);
+//                    break;
+//            }
+
             imageCopy.SetActive(true);
-            if (spawnZones != null) {
-                //Debug.Log("destroy!");
-            foreach (Transform zone in spawnZones)
+            if (spawnZones != null)
             {
+                //Debug.Log("destroy!");
+                foreach (Transform zone in spawnZones)
+                {
                     if (zone == null) continue;
-                    /*
+                    
                     for (int i = zone.childCount - 1; i >= 0; i--)
                     {
                         Destroy(zone.GetChild(i).gameObject);
                     }
-                    */
                 }
             }
+        
         }
     }
 
-    public void printSpawnZones() //  vibecoded AI for testing
+    public void printSpawnZones() //  slop vibecoded AI for testing
     {
         if (spawnZones == null || spawnZones.Length == 0)
         {
-//            Debug.Log("spawnZones is null or empty");
+           Debug.Log("spawnZones is null or empty");
         }
         else
         {
@@ -78,7 +95,7 @@ public class ZoneSpawnChk : MonoBehaviour
                 Transform z = spawnZones[i];
                 allZones += z != null ? $"[{i}] {z.name} (children: {z.childCount}), " : $"[{i}] null, ";
             }
-//            Debug.Log(allZones);
+            Debug.Log(allZones);
         }
     }
 
@@ -110,7 +127,6 @@ public class ZoneSpawnChk : MonoBehaviour
                 return false;
         }
         
-
         return true;
     }
 
