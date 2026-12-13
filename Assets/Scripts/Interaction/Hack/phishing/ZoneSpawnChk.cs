@@ -4,10 +4,10 @@ public class ZoneSpawnChk : MonoBehaviour
 {
 
     public Transform[] spawnZones;
-    [SerializeField] private Transform mail_cellsContainer_no_receive;
-    [SerializeField] private Transform mail_cellsContainer_yes_receive;
+//    [SerializeField] private Transform mail_cellsContainer_no_receive;
+//    [SerializeField] private Transform mail_cellsContainer_yes_receive;
     [SerializeField] private Transform mail_cellsContainer_maybe_receive;
-    
+    [SerializeField] private MainMail mainMail;
     
     [SerializeField] private Transform mail_cellsContainer_maybe_sent;
     public void onButtonPress()
@@ -23,26 +23,39 @@ public class ZoneSpawnChk : MonoBehaviour
             MailContentInp mainContentInp;
             GameObject contentObject;
 
+            MailTimer timerScript;
+            GameObject timerObject;
+
+            // sending spam emails
             for (int i = 0; i < 10; i++)
             {
                 imageCopy = Instantiate(mail_cellsContainer_maybe_sent.gameObject,
                     mail_cellsContainer_maybe_sent.transform.parent, false);
                 contentObject = imageCopy.transform.GetChild(1).gameObject;
                 mainContentInp = contentObject.gameObject.GetComponentInChildren<MailContentInp>(true);
-                mainContentInp.setContext("try this new bank website, its super cool!\n www.bank.com");
-            }
 
-//            switch (randomSeed)
-//            {
-//
-//                case 1:
-//                    imageCopy = Instantiate(mail_cellsContainer_maybe_receive.gameObject,
-//                        mail_cellsContainer_maybe_receive.transform.parent, false);
-//                    contentObject = imageCopy.transform.GetChild(1).gameObject;
-//                    mainContentInp = contentObject.gameObject.GetComponentInChildren<MailContentInp>(true);
-//                    mainContentInp.setContext("questa mail non ha ricevuto alcuna risposta");
-//                    break;
-//
+                MailAccount mail = mainMail.GetMailSent(i);
+                mainContentInp.setContext(mail.getContent());
+                mainContentInp.setSender(mail.getSender());
+
+            }
+            // receving spammed emails 
+            switch (randomSeed)
+            {
+
+                case 1:
+                    imageCopy = Instantiate(mail_cellsContainer_maybe_receive.gameObject,
+                        mail_cellsContainer_maybe_receive.transform.parent, false);
+                    contentObject = imageCopy.transform.GetChild(1).gameObject;
+                    mainContentInp = contentObject.gameObject.GetComponentInChildren<MailContentInp>(true);
+                    mainContentInp.setContext("questa mail non ha ricevuto alcuna risposta");
+                    
+                    timerObject = imageCopy.transform.GetChild(2).gameObject;
+                     timerScript = timerObject.gameObject.GetComponentInChildren<MailTimer>(true);
+                    //timerScript.
+                    
+                    break;
+
 //                case 2:
 //                    imageCopy = Instantiate(mail_cellsContainer_yes_receive.gameObject,
 //                        mail_cellsContainer_yes_receive.transform.parent, false);
@@ -61,7 +74,7 @@ public class ZoneSpawnChk : MonoBehaviour
 //                    mainContentInp = contentObject.gameObject.GetComponentInChildren<MailContentInp>(true);
 //                    mainContentInp.setContext(randString);
 //                    break;
-//            }
+            }
 
             imageCopy.SetActive(true);
             if (spawnZones != null)

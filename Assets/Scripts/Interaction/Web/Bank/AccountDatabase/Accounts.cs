@@ -1,7 +1,10 @@
 using System;
+using UnityEngine;
 
+[Serializable]
 public class Accounts
 {
+    [SerializeField]
     private BankAccount[] accounts = new BankAccount[0];
     private int c = 0;
 

@@ -7,6 +7,10 @@ public class MailTimer : MonoBehaviour
     public float minTime = 1.0f;
     public float maxTime = 4.0f;
     private Transform parentImage;
+    public int color;
+    public Transform mailAnswer;
+    
+    
     void Start()
     {
         StartCoroutine(TimerRoutine());
@@ -14,27 +18,29 @@ public class MailTimer : MonoBehaviour
 
     IEnumerator TimerRoutine()
     {
-        while (true) // Loop forever; remove 'while' to run only once
-        {
-            float waitTime = Random.Range(minTime, maxTime);
-            yield return new WaitForSeconds(waitTime);
+//        while (true) // Loop forever; remove 'while' to run only once
+//        {
+        float waitTime = Random.Range(minTime, maxTime);
+        yield return new WaitForSeconds(waitTime);
 
-            TriggerEvent();
-        }
+        TriggerEvent();
+//        }
     }
 
     void TriggerEvent()
     {
-//        if (this.transform.parent != null)
-//        {
-//            parentImage = this.transform.parent.GetComponent<Image>();
-//        }
-//        
-//        Debug.Log("Random timer finished!");
-//        if (parentImage != null)
-//        {
-//            parentImage.color = Color.green;
-//        }
+        if (color == 1)
+        {
+            GetComponentInParent<Image>().color = Color.green;
+            Debug.Log("timeee!");
+        }
+        
+        if (color == 2 || color > 2)
+        {
+            GetComponentInParent<Image>().color = Color.red;
+            Debug.Log("timeee!");
+        }
+
     }
 
 }

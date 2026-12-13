@@ -43,7 +43,7 @@ public class ChkLogin : MonoBehaviour
         
         for(int i = 0; i < mainAccount.accounts.GetLength(); i++)
         {
-            if(mainAccount.getBankAccount(i).getPassword() == inputBoxPassword.text)
+            if(mainAccount.GetBankAccount(i).getPassword() == inputBoxPassword.text)
             {
                 Debug.Log("Login successful index: " + i);
                 mar.onClickBrowse();

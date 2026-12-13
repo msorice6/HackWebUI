@@ -1,7 +1,6 @@
 using System;
 using Unity.VisualScripting;
 using UnityEngine;
-
 public class MainAccount : MonoBehaviour
 {
     //public static BankAccount[] accounts = new BankAccount[0];
@@ -30,7 +29,7 @@ public class MainAccount : MonoBehaviour
         accounts.Add(bankAccount);
     }
 
-    public BankAccount getBankAccount(int index)
+    public BankAccount GetBankAccount(int index)
     {
         return accounts.GetBankAccount(index);
     }

@@ -4,11 +4,12 @@ using UnityEngine;
 public class MailContentOut : MonoBehaviour
 {
     [SerializeField] private MailContentInp mailContentInp;
-    [SerializeField] TextMeshProUGUI mailText;
-    
+    [SerializeField] TextMeshProUGUI mailContentText;
+    [SerializeField] TextMeshProUGUI mailSenderText;
     public void onBUttonPress()
     {
-        mailText.text = mailContentInp.getContext();
+        mailContentText.text = mailContentInp.getContext();
+        mailSenderText.text = mailContentInp.getSender();
     }
     
 }
