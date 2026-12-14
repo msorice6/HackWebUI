@@ -10,14 +10,15 @@ public class ZoneSpawnChk : MonoBehaviour
     [SerializeField] private MainMail mainMail;
     
     [SerializeField] private Transform mail_cellsContainer_maybe_sent;
+    [SerializeField] private Transform addZone;
     public void onButtonPress()
     {
-
+        
 //        printSpawnZones();
         if (AllZonesHaveChild() == true)
         {
             Debug.Log( "All zones have children" );
-            int randomSeed = UnityEngine.Random.Range(1, 4); // Returns 1, 2, or 3
+            int randomSeed = 1; //UnityEngine.Random.Range(1, 4); // Returns 1, 2, or 3
             GameObject imageCopy = null;
 
             MailContentInp mainContentInp;
@@ -37,6 +38,7 @@ public class ZoneSpawnChk : MonoBehaviour
                 MailAccount mail = mainMail.GetMailSent(i);
                 mainContentInp.setContext(mail.getContent());
                 mainContentInp.setSender(mail.getSender());
+                imageCopy.SetActive(true);
 
             }
             // receving spammed emails 
@@ -44,14 +46,31 @@ public class ZoneSpawnChk : MonoBehaviour
             {
 
                 case 1:
-                    imageCopy = Instantiate(mail_cellsContainer_maybe_receive.gameObject,
+                    imageCopy = Instantiate(mail_cellsContainer_maybe_receive.gameObject, 
                         mail_cellsContainer_maybe_receive.transform.parent, false);
                     contentObject = imageCopy.transform.GetChild(1).gameObject;
                     mainContentInp = contentObject.gameObject.GetComponentInChildren<MailContentInp>(true);
                     mainContentInp.setContext("questa mail non ha ricevuto alcuna risposta");
                     
                     timerObject = imageCopy.transform.GetChild(2).gameObject;
-                     timerScript = timerObject.gameObject.GetComponentInChildren<MailTimer>(true);
+                    timerScript = timerObject.gameObject.GetComponentInChildren<MailTimer>(true);
+                    
+                    AddZone zone = addZone.GetComponent<AddZone>();
+                    
+                    if (zone.nZone == 1)
+                    {
+                        timerScript.what = "bank";
+                        mainContentInp.setContext(mainMail.GetMailReceived(2).getContent());                        
+                        mainContentInp.setSender(mainMail.GetMailReceived(2).getSender());
+                        if (timerScript.mailAnswer != null)
+                        {
+//                            timerScript.mailAnswer.GetChild(1).gameObject.SetActive(false);
+                            timerScript.mailAnswer.GetComponentInChildren<MailContentInp>().setContext(mainContentInp.getContext());
+                            timerScript.mailAnswer.GetComponentInChildren<MailContentInp>().setSender(mainContentInp.getSender());
+                                
+                        }
+                    }
+                    
                     //timerScript.
                     
                     break;

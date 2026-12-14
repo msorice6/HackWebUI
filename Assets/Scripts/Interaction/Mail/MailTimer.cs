@@ -1,15 +1,16 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using Random = UnityEngine.Random;
 
 public class MailTimer : MonoBehaviour
 {
     public float minTime = 1.0f;
     public float maxTime = 4.0f;
     private Transform parentImage;
-    public int color;
+    public String what;
     public Transform mailAnswer;
-    
     
     void Start()
     {
@@ -29,18 +30,35 @@ public class MailTimer : MonoBehaviour
 
     void TriggerEvent()
     {
-        if (color == 1)
+        if (what == "bank")
         {
-            GetComponentInParent<Image>().color = Color.green;
-            Debug.Log("timeee!");
+            Debug.Log("mailAnwseeer: "); 
+//            this.setActive(true);
+            
+            
+            
         }
-        
-        if (color == 2 || color > 2)
-        {
-            GetComponentInParent<Image>().color = Color.red;
-            Debug.Log("timeee!");
-        }
+//        if (color == 1)
+//        {
+//            GetComponentInParent<Image>().color = Color.green;
+//            GameObject mailObj = mailAnswerScript.transform.GetChild(0).gameObject; 
+//            MainMail mainMail = mailObj.GetComponent<MainMail>();
+//            
+//            
+//             
+////             mainMail.
+//             
+//            
+//            Debug.Log("timeee!");
+//        }
+//        
+//        if (color == 2 || color > 2)
+//        {
+//            GetComponentInParent<Image>().color = Color.red;
+//            Debug.Log("timeee!");
+//        }
 
     }
 
+    
 }

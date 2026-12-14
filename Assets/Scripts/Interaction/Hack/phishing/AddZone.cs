@@ -7,6 +7,7 @@ public class AddZone : MonoBehaviour
     [SerializeField] private Transform targetParent;
     [SerializeField] private Transform scriptZoneSpawnChk; // when i make the spawnZones i need to check if the spawnZones are filled, i need for this a script wich checks if every spawnZone element has a children, i need to pass has parameter to this script the newly created cloned from DraggableZoneItem gameObject, so i pass as parameter the cloned gameObjects to the script and i make the check in ZoneSpawnChk, if the cloned Gameobjects are filled then it sends the mail from ZoneSpawnChk
 
+    public int nZone = -1;
     public void onStopDraggable()
     {
         
@@ -22,6 +23,8 @@ public class AddZone : MonoBehaviour
         }
         if (n != -1) // checks if web_bank or web_something... is enabled, so if there is 1 those wich has setActive(true)
         {
+            nZone = n;
+            
             Transform activeZone = spawnZones[n];
             int childCount = activeZone.childCount;
             GameObject[] imageCopy = new GameObject[childCount];
