@@ -10,7 +10,14 @@ public class MailTimer : MonoBehaviour
     public float maxTime = 4.0f;
     private Transform parentImage;
     public String what;
-    public Transform mailAnswer;
+    public MailContentInp mailAnswer;
+    [SerializeField] private Transform mail_cellsContainer_maybe_receive;
+    [SerializeField] private Transform mail_cellsContainer_maybe_sent;
+
+    [SerializeField] private MainMail mainMail;
+    
+    
+    
     
     void Start()
     {
@@ -30,9 +37,49 @@ public class MailTimer : MonoBehaviour
 
     void TriggerEvent()
     {
-        if (what == "bank")
+        
+        MailContentInp mainContentInp;
+        GameObject imageCopy = null;
+        GameObject contentObject;
+        
+        
+        
+        
+        
+        
+
+        if (what == "bank_sent")
+        {
+            Debug.Log("mailSent! "); 
+            
+            /* makes a clone of mail_cellsContainer_maybe_sent, and imports MailContentInp as content input on it */
+            
+            
+            
+            Destroy(gameObject);
+            
+        }
+        
+        
+        if (what == "bank_sent")
         {
             Debug.Log("mailAnwseeer: "); 
+            
+            // sending spam emails
+//            for (int i = 0; i < 10; i++)
+//            {
+                imageCopy = Instantiate(mail_cellsContainer_maybe_sent.gameObject,
+                    mail_cellsContainer_maybe_sent.transform.parent, false);
+                contentObject = imageCopy.transform.GetChild(1).gameObject;
+                mainContentInp = contentObject.gameObject.GetComponentInChildren<MailContentInp>(true);
+
+ //               MailAccount mail = mainMail.GetMailSent(i);
+            if(mailAnswer != null){ 
+                mainContentInp.setContext(mailAnswer.getContext());
+                mainContentInp.setSender(mailAnswer.getSender());
+                imageCopy.SetActive(true);
+            }            
+            
 //            this.setActive(true);
             
             
