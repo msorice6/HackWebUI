@@ -46,24 +46,29 @@ public class ZoneSpawnChk : MonoBehaviour
                     imageCopy = Instantiate(timerObject, timerObject.transform.parent, false);
 //                    mainContentInp = imageCopy.GetComponentInChildren<MailContentInp>(true);
 
-                    MailContentInp mainContentInp = new MailContentInp(); //cannot do this sadly
+//                    MailContentInp mainContentInp = new MailContentInp(); //cannot do this //sadly
+//
+//                    if (mainContentInp == null)
+//                    {
+//                        MailAccount mail = mainMail.GetMailSent(i);
+//                        mainContentInp.setContext(mail.getContent());
+//                        mainContentInp.setSender(mail.getSender());
+//                    }
 
-                    if (mainContentInp == null)
-                    {
-                        MailAccount mail = mainMail.GetMailSent(i);
-                        mainContentInp.setContext(mail.getContent());
-                        mainContentInp.setSender(mail.getSender());
-                    }
-
+                    MailAccount mail = mainMail.GetMailSent(i);
                     imageCopy.SetActive(true);
                     timerScriptPar = imageCopy.gameObject.GetComponentInChildren<MailTimer>(true);
                     timerScriptPar.what = "bank_sent";
-                    timerScriptPar.mailAnswer = mainContentInp;
+                    timerScriptPar.context = mail.getContent();
+                    timerScriptPar.sender = mail.getSender();
+                    
+                    timerScript.minTime = 10.0f;
+                    timerScript.maxTime = 20.0f;
 
                 }
                 
-                
             }
+            
             /*
             // receving spammed emails
             switch (randomSeed)
@@ -99,12 +104,6 @@ public class ZoneSpawnChk : MonoBehaviour
                     break;
 
                    */ 
-            
-            
-            
-            
-            
-            
             
             
 //                case 2:

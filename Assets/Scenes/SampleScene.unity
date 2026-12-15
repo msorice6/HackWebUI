@@ -8880,7 +8880,8 @@ MonoBehaviour:
   minTime: 1
   maxTime: 4
   what: 
-  mailAnswer: {fileID: 0}
+  context: 
+  sender: 
   mail_cellsContainer_maybe_receive: {fileID: 1521774105}
   mail_cellsContainer_maybe_sent: {fileID: 1366208670}
   mainMail: {fileID: 593265352}

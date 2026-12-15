@@ -9,15 +9,15 @@ public class MailTimer : MonoBehaviour
     public float minTime = 1.0f;
     public float maxTime = 4.0f;
     private Transform parentImage;
+    
     public String what;
-    public MailContentInp mailAnswer;
+//    public MailContentInp mailAnswer;
+    public String context;
+    public String sender;
+    
     [SerializeField] private Transform mail_cellsContainer_maybe_receive;
     [SerializeField] private Transform mail_cellsContainer_maybe_sent;
-
     [SerializeField] private MainMail mainMail;
-    
-    
-    
     
     void Start()
     {
@@ -42,11 +42,6 @@ public class MailTimer : MonoBehaviour
         GameObject imageCopy = null;
         GameObject contentObject;
         
-        
-        
-        
-        
-        
 
         if (what == "bank_sent")
         {
@@ -54,12 +49,9 @@ public class MailTimer : MonoBehaviour
             
             /* makes a clone of mail_cellsContainer_maybe_sent, and imports MailContentInp as content input on it */
             
-            
-            
             Destroy(gameObject);
             
         }
-        
         
         if (what == "bank_sent")
         {
@@ -73,16 +65,17 @@ public class MailTimer : MonoBehaviour
                 contentObject = imageCopy.transform.GetChild(1).gameObject;
                 mainContentInp = contentObject.gameObject.GetComponentInChildren<MailContentInp>(true);
 
+                    
  //               MailAccount mail = mainMail.GetMailSent(i);
-            if(mailAnswer != null){ 
-                mainContentInp.setContext(mailAnswer.getContext());
-                mainContentInp.setSender(mailAnswer.getSender());
+            
+ 
+            if(context != null && sender != null){ 
+                mainContentInp.setContext(context);
+                mainContentInp.setSender(sender);
                 imageCopy.SetActive(true);
             }            
             
 //            this.setActive(true);
-            
-            
             
         }
 //        if (color == 1)
