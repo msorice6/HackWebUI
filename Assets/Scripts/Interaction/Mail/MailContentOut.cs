@@ -8,8 +8,11 @@ public class MailContentOut : MonoBehaviour
     [SerializeField] TextMeshProUGUI mailSenderText;
     public void onBUttonPress()
     {
-        mailContentText.text = mailContentInp.getContext();
-        mailSenderText.text = mailContentInp.getSender();
+        if(mailContentText != null)
+            mailContentText.text = mailContentInp.getContext();
+        
+        if(mailSenderText != null)
+            mailSenderText.text = mailContentInp.getSender();
     }
     
 }

@@ -148,10 +148,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87d0ed1e8f61bd243b5a41329b0bd281, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChkSearch
-  inputBoxSearch: {fileID: 0}
-  mar: {fileID: 0}
-  marOldWindow: {fileID: 0}
-  new_windows: {fileID: 0}
+  inputBoxSearch: {fileID: 1336673887}
+  mar: {fileID: 855762476}
+  marOldWindow: {fileID: 474842467}
+  new_windows: {fileID: 2067237382}
 --- !u!4 &10809397
 Transform:
   m_ObjectHideFlags: 0
@@ -1337,7 +1337,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &264628403
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1455,10 +1455,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87d0ed1e8f61bd243b5a41329b0bd281, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChkSearch
-  inputBoxSearch: {fileID: 0}
-  mar: {fileID: 0}
-  marOldWindow: {fileID: 0}
-  new_windows: {fileID: 0}
+  inputBoxSearch: {fileID: 1336673887}
+  mar: {fileID: 855762476}
+  marOldWindow: {fileID: 955750823}
+  new_windows: {fileID: 2067237382}
 --- !u!4 &284360780
 Transform:
   m_ObjectHideFlags: 0
@@ -2327,7 +2327,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &474842468
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2698,10 +2698,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87d0ed1e8f61bd243b5a41329b0bd281, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChkSearch
-  inputBoxSearch: {fileID: 0}
-  mar: {fileID: 0}
-  marOldWindow: {fileID: 0}
-  new_windows: {fileID: 0}
+  inputBoxSearch: {fileID: 1336673887}
+  mar: {fileID: 855762476}
+  marOldWindow: {fileID: 1557409775}
+  new_windows: {fileID: 2067237382}
 --- !u!4 &511354042
 Transform:
   m_ObjectHideFlags: 0
@@ -6715,7 +6715,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: -0.0007019043, y: 0}
-  m_SizeDelta: {x: -44.6828, y: 0}
+  m_SizeDelta: {x: -44.6828, y: -390.2805}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &999704424
 MonoBehaviour:
@@ -8234,7 +8234,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::makeAndRemove
   window_1: {fileID: 474842467}
   old_window_1: {fileID: 1557409775}
-  inputBoxSearch: {fileID: 0}
+  inputBoxSearch: {fileID: 1336673887}
 --- !u!224 &1155858368
 RectTransform:
   m_ObjectHideFlags: 0
@@ -8361,7 +8361,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1182956473
 RectTransform:
   m_ObjectHideFlags: 0
@@ -11303,7 +11303,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MailContentOut
   mailContentInp: {fileID: 2068493413}
-  mailContentText: {fileID: 0}
+  mailContentText: {fileID: 548255901}
   mailSenderText: {fileID: 0}
 --- !u!1 &1545186837
 GameObject:
@@ -11454,7 +11454,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1557409776
 RectTransform:
   m_ObjectHideFlags: 0
@@ -14008,7 +14008,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1842455093
 RectTransform:
   m_ObjectHideFlags: 0
@@ -14179,8 +14179,8 @@ MonoBehaviour:
   inputBoxEmail: {fileID: 1893429982}
   inputBoxPassword: {fileID: 1137411145}
   mar: {fileID: 324036856}
-  mainAccount: {fileID: 0}
-  mail_cellsContainer_maybe: {fileID: 0}
+  mainAccount: {fileID: 1476377862}
+  mail_cellsContainer_maybe: {fileID: 1780610074}
 --- !u!1 &1860793556
 GameObject:
   m_ObjectHideFlags: 0
@@ -15125,10 +15125,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87d0ed1e8f61bd243b5a41329b0bd281, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChkSearch
-  inputBoxSearch: {fileID: 0}
-  mar: {fileID: 0}
-  marOldWindow: {fileID: 0}
-  new_windows: {fileID: 0}
+  inputBoxSearch: {fileID: 1336673887}
+  mar: {fileID: 855762476}
+  marOldWindow: {fileID: 1481086619}
+  new_windows: {fileID: 2067237382}
 --- !u!4 &2039885484
 Transform:
   m_ObjectHideFlags: 0
@@ -15325,7 +15325,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90bc98906107f7397b264c51e00b9106, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewWindows
-  new_windows: []
+  new_windows:
+  - {fileID: 1557409775}
+  - {fileID: 474842467}
+  - {fileID: 955750823}
+  - {fileID: 1481086619}
 --- !u!1 &2068493411
 GameObject:
   m_ObjectHideFlags: 0

@@ -54,7 +54,7 @@ public class ChkSearch : MonoBehaviour
             
             inputBoxSearch.text = "bank\\secret";
             
-            mar.setWindow_1(new_windows.new_windows[4]);
+            mar.setWindow_1(new_windows.new_windows[3]);
             mar.onClickBrowse();
             
         }
