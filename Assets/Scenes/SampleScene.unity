@@ -148,10 +148,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87d0ed1e8f61bd243b5a41329b0bd281, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChkSearch
-  inputBoxSearch: {fileID: 1336673887}
-  mar: {fileID: 855762476}
-  marOldWindow: {fileID: 474842467}
-  new_windows: {fileID: 2067237382}
+  inputBoxSearch: {fileID: 0}
+  mar: {fileID: 0}
+  marOldWindow: {fileID: 0}
+  new_windows: {fileID: 0}
 --- !u!4 &10809397
 Transform:
   m_ObjectHideFlags: 0
@@ -1455,10 +1455,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87d0ed1e8f61bd243b5a41329b0bd281, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChkSearch
-  inputBoxSearch: {fileID: 1336673887}
-  mar: {fileID: 855762476}
-  marOldWindow: {fileID: 955750823}
-  new_windows: {fileID: 2067237382}
+  inputBoxSearch: {fileID: 0}
+  mar: {fileID: 0}
+  marOldWindow: {fileID: 0}
+  new_windows: {fileID: 0}
 --- !u!4 &284360780
 Transform:
   m_ObjectHideFlags: 0
@@ -1824,7 +1824,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MailContentInp
   context: ciao bella gente
-  sender: me@me.it
+  sender: 
 --- !u!1 &373705317
 GameObject:
   m_ObjectHideFlags: 0
@@ -2698,10 +2698,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87d0ed1e8f61bd243b5a41329b0bd281, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChkSearch
-  inputBoxSearch: {fileID: 1336673887}
-  mar: {fileID: 855762476}
-  marOldWindow: {fileID: 1557409775}
-  new_windows: {fileID: 2067237382}
+  inputBoxSearch: {fileID: 0}
+  mar: {fileID: 0}
+  marOldWindow: {fileID: 0}
+  new_windows: {fileID: 0}
 --- !u!4 &511354042
 Transform:
   m_ObjectHideFlags: 0
@@ -8146,7 +8146,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MailContentInp
   context: 'make a fake website and steal the password of this website: www.bank.com'
-  sender: haloa
+  sender: 
 --- !u!1 &1145933387
 GameObject:
   m_ObjectHideFlags: 0
@@ -8234,7 +8234,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::makeAndRemove
   window_1: {fileID: 474842467}
   old_window_1: {fileID: 1557409775}
-  inputBoxSearch: {fileID: 1336673887}
+  inputBoxSearch: {fileID: 0}
 --- !u!224 &1155858368
 RectTransform:
   m_ObjectHideFlags: 0
@@ -9301,10 +9301,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87d0ed1e8f61bd243b5a41329b0bd281, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChkSearch
-  inputBoxSearch: {fileID: 1336673887}
-  mar: {fileID: 855762476}
-  marOldWindow: {fileID: 633155574}
-  new_windows: {fileID: 2067237382}
+  inputBoxSearch: {fileID: 0}
+  mar: {fileID: 0}
+  marOldWindow: {fileID: 0}
+  new_windows: {fileID: 0}
 --- !u!4 &1282153885
 Transform:
   m_ObjectHideFlags: 0
@@ -10191,7 +10191,7 @@ GameObject:
   - component: {fileID: 1394984577}
   - component: {fileID: 1394984576}
   m_Layer: 5
-  m_Name: AddZone
+  m_Name: AddZoneButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12558,7 +12558,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::makeAndRemove
   window_1: {fileID: 955750823}
   old_window_1: {fileID: 474842467}
-  inputBoxSearch: {fileID: 1336673887}
+  inputBoxSearch: {fileID: 0}
 --- !u!1 &1688534986
 GameObject:
   m_ObjectHideFlags: 0
@@ -14179,8 +14179,8 @@ MonoBehaviour:
   inputBoxEmail: {fileID: 1893429982}
   inputBoxPassword: {fileID: 1137411145}
   mar: {fileID: 324036856}
-  mainAccount: {fileID: 1476377862}
-  mail_cellsContainer_maybe: {fileID: 1780610074}
+  mainAccount: {fileID: 0}
+  mail_cellsContainer_maybe: {fileID: 0}
 --- !u!1 &1860793556
 GameObject:
   m_ObjectHideFlags: 0
@@ -15125,10 +15125,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87d0ed1e8f61bd243b5a41329b0bd281, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChkSearch
-  inputBoxSearch: {fileID: 1336673887}
-  mar: {fileID: 855762476}
-  marOldWindow: {fileID: 1481086619}
-  new_windows: {fileID: 2067237382}
+  inputBoxSearch: {fileID: 0}
+  mar: {fileID: 0}
+  marOldWindow: {fileID: 0}
+  new_windows: {fileID: 0}
 --- !u!4 &2039885484
 Transform:
   m_ObjectHideFlags: 0
@@ -15325,11 +15325,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90bc98906107f7397b264c51e00b9106, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewWindows
-  new_windows:
-  - {fileID: 1557409775}
-  - {fileID: 474842467}
-  - {fileID: 955750823}
-  - {fileID: 1481086619}
+  new_windows: []
 --- !u!1 &2068493411
 GameObject:
   m_ObjectHideFlags: 0
