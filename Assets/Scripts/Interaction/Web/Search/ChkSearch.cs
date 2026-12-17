@@ -1,66 +1,81 @@
 using UnityEngine;
 using TMPro;
-/*
- * cosi' e' come le cose penso che dovrebbero essere fatte,devo ancora laovrare nell'unityEditor
- * questo serve a far si che se sto in webBank e cambio l'url mi porta nella posizione diq uell'url, il problema e' che l'oldWindow non viene salvato e cambia sempre quando cambio pagina, quindi lo inserirsco artificialmente ogni volta per comodita'
- * 
- */
+
 public class ChkSearch : MonoBehaviour
 {
     [SerializeField] private TMP_InputField inputBoxSearch;
-     public makeAndRemove mar;
-    [SerializeField] private GameObject marOldWindow;
+    public makeAndRemove mar;
+    [SerializeField] private GameObject[] webPages;
     [SerializeField] private NewWindows new_windows;
-    
-     private NewWindows newWindows; 
-    
+
     public void onSearchButtonPress()
     {
-        if(inputBoxSearch.text == "home")
+        if (inputBoxSearch == null || mar == null || new_windows == null || new_windows.new_windows == null)
         {
-            mar.setOld_Window_1(marOldWindow);
-            
-            inputBoxSearch.text = "home";
-            
-            mar.setWindow_1(new_windows.new_windows[0]);
-            mar.onClickBrowse();
+            return;
         }
 
-        if(inputBoxSearch.text == "bank")
-        {
-            mar.setOld_Window_1(marOldWindow);
-            
-            inputBoxSearch.text = "bank";
-            
-            mar.setWindow_1(new_windows.new_windows[1]);
-            mar.onClickBrowse();
-            
-        }
-        
-        if(inputBoxSearch.text == "bank\\login")
-        {
-            mar.setOld_Window_1(marOldWindow);
-            
-            inputBoxSearch.text = "bank\\login";
-            
-            mar.setWindow_1(new_windows.new_windows[2]);
-            mar.onClickBrowse();
-            
-        }
-        
-        if(inputBoxSearch.text == "bank\\secret")
-        {
-            mar.setOld_Window_1(marOldWindow);
-            
-            inputBoxSearch.text = "bank\\secret";
-            
-            mar.setWindow_1(new_windows.new_windows[3]);
-            mar.onClickBrowse();
-            
-        }
-        
-        
-        
+        GameObject targetWindow = null;
+        string url = inputBoxSearch.text;
 
-    } 
+        if (url == "home" && new_windows.new_windows.Length > 0)
+        {
+            targetWindow = new_windows.new_windows[0];
+        }
+        else if (url == "bank" && new_windows.new_windows.Length > 1)
+        {
+            targetWindow = new_windows.new_windows[1];
+        }
+        else if (url == "bank\\login" && new_windows.new_windows.Length > 2)
+        {
+            targetWindow = new_windows.new_windows[2];
+        }
+        else if (url == "bank\\secret" && new_windows.new_windows.Length > 3)
+        {
+            targetWindow = new_windows.new_windows[3];
+        }
+
+        if (targetWindow == null)
+        {
+            return;
+        }
+
+        GameObject marOldWindow = GetActiveWebPage();
+        if (marOldWindow == null)
+        {
+            Debug.LogWarning("ChkSearch: No active webPage found for marOldWindow.");
+            return;
+        }
+
+        mar.setOld_Window_1(marOldWindow);
+        inputBoxSearch.text = url;
+        mar.setWindow_1(targetWindow);
+        mar.onClickBrowse();
+    }
+
+    private GameObject GetActiveWebPage()
+    {
+        if (webPages != null)
+        {
+            for (int i = 0; i < webPages.Length; i++)
+            {
+                if (webPages[i] != null && webPages[i].activeSelf)
+                {
+                    return webPages[i];
+                }
+            }
+        }
+
+        if (new_windows != null && new_windows.new_windows != null)
+        {
+            for (int i = 0; i < new_windows.new_windows.Length; i++)
+            {
+                if (new_windows.new_windows[i] != null && new_windows.new_windows[i].activeSelf)
+                {
+                    return new_windows.new_windows[i];
+                }
+            }
+        }
+        return null;
+    }
 }
