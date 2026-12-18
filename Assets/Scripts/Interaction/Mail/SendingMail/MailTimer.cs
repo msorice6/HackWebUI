@@ -14,6 +14,7 @@ public class MailTimer : MonoBehaviour
 //    public MailContentInp mailAnswer;
     public String context;
     public String sender;
+    public Action onTriggered;
     
     [SerializeField] private Transform mail_cellsContainer_maybe_receive;
     [SerializeField] private Transform mail_cellsContainer_maybe_sent;
@@ -37,46 +38,19 @@ public class MailTimer : MonoBehaviour
 
     void TriggerEvent()
     {
-        
-        MailContentInp mainContentInp;
-        GameObject imageCopy = null;
-        GameObject contentObject;
-        
-
         if (what == "bank_sent")
         {
-            Debug.Log("mailSent! "); 
-            
-            /* makes a clone of mail_cellsContainer_maybe_sent, and imports MailContentInp as content input on it */
-            
+            Debug.Log("mailSent! ");
+            if (SpawnMail(mail_cellsContainer_maybe_sent))
+                onTriggered?.Invoke();
             Destroy(gameObject);
-            
         }
-        
-        if (what == "bank_sent")
+        else if (what == "bank_received")
         {
-            Debug.Log("mailAnwseeer: "); 
-            
-            // sending spam emails
-//            for (int i = 0; i < 10; i++)
-//            {
-                imageCopy = Instantiate(mail_cellsContainer_maybe_sent.gameObject,
-                    mail_cellsContainer_maybe_sent.transform.parent, false);
-                contentObject = imageCopy.transform.GetChild(1).gameObject;
-                mainContentInp = contentObject.gameObject.GetComponentInChildren<MailContentInp>(true);
-
-                    
- //               MailAccount mail = mainMail.GetMailSent(i);
-            
- 
-            if(context != null && sender != null){ 
-                mainContentInp.setContext(context);
-                mainContentInp.setSender(sender);
-                imageCopy.SetActive(true);
-            }            
-            
-//            this.setActive(true);
-            
+            Debug.Log("mailAnwseeer: ");
+            if (SpawnMail(mail_cellsContainer_maybe_receive))
+                onTriggered?.Invoke();
+            Destroy(gameObject);
         }
 //        if (color == 1)
 //        {
@@ -100,5 +74,33 @@ public class MailTimer : MonoBehaviour
 
     }
 
-    
+    private bool SpawnMail(Transform containerTemplate)
+    {
+        if (containerTemplate == null)
+        {
+            Debug.LogWarning($"MailTimer: container template is not assigned for '{what}'.");
+            return false;
+        }
+
+        if (context == null || sender == null)
+            return false;
+
+        GameObject imageCopy = Instantiate(containerTemplate.gameObject, containerTemplate.parent, false);
+        Transform contentTransform = imageCopy.transform.childCount > 1
+            ? imageCopy.transform.GetChild(1)
+            : imageCopy.transform;
+        MailContentInp mainContentInp = contentTransform.GetComponentInChildren<MailContentInp>(true);
+
+        if (mainContentInp == null)
+        {
+            Destroy(imageCopy);
+            return false;
+        }
+
+        mainContentInp.setContext(context);
+        mainContentInp.setSender(sender);
+        imageCopy.SetActive(true);
+        return true;
+    }
+
 }

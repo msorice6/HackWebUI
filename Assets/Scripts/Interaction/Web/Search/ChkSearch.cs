@@ -4,9 +4,12 @@ using TMPro;
 public class ChkSearch : MonoBehaviour
 {
     [SerializeField] private TMP_InputField inputBoxSearch;
+    [SerializeField] private TMP_InputField inputBoxSearchHidden;
     public makeAndRemove mar;
     [SerializeField] private GameObject[] webPages;
     [SerializeField] private NewWindows new_windows;
+    
+    //[SerializeField] private TMP_InputField inputBoxSearchHidden;
 
     public void onSearchButtonPress()
     {
@@ -20,18 +23,22 @@ public class ChkSearch : MonoBehaviour
 
         if (url == "home" && new_windows.new_windows.Length > 0)
         {
+            inputBoxSearchHidden.text = url;
             targetWindow = new_windows.new_windows[0];
         }
         else if (url == "bank" && new_windows.new_windows.Length > 1)
         {
+            inputBoxSearchHidden.text = url;
             targetWindow = new_windows.new_windows[1];
         }
         else if (url == "bank\\login" && new_windows.new_windows.Length > 2)
         {
+           inputBoxSearchHidden.text = url;
             targetWindow = new_windows.new_windows[2];
         }
         else if (url == "bank\\secret" && new_windows.new_windows.Length > 3)
         {
+          inputBoxSearchHidden.text = url;
             targetWindow = new_windows.new_windows[3];
         }
 
